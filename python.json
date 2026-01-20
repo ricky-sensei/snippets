@@ -1,0 +1,119 @@
+{
+	// Place your snippets for python here. Each snippet is defined under a snippet name and has a prefix, body and 
+	// description. The prefix is what is used to trigger the snippet and the body will be expanded and inserted. Possible variables are:
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. Placeholders with the 
+	// same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// }
+	"pyxel": {
+		"prefix": "pyxel",
+		"body": [
+			"import pyxel",
+			"pyxel.init($1, $2)",
+			"pyxel.load($3)",
+			"",
+			"def update():",
+			"    pass",
+			"def draw():",
+			"    pass",
+			"pyxel.run(update, draw)",
+		],
+		"description": "Log output to console"
+	},
+	"ifmain": {
+		"prefix": "ifmain",
+		"body": [
+			"def main():",
+			"    pass",
+			"",
+			"",
+			"if __name__ == \"main\":",
+			"    main()",
+		],
+		"description": "if name main"
+	},
+	"try_except": {
+		"prefix": "try",
+		"body": [
+			"try:",
+			"    ${1:pass}",
+			"",
+			"",
+			"except ${2:Exception as e}:",
+			"    ${3:pass}",
+		],
+		"description": "try"
+	},
+	"def": {
+		"prefix": "def",
+		"body": [
+			"def ${1:func_name}($2):",
+			"    ${3:pass}",
+			"",
+			"",
+		],
+		"description": "function"
+	},
+	"if": {
+		"prefix": "if",
+		"body": [
+			"if ${1:condition}:",
+			"    ${2:pass}",
+			"",
+		],
+		"description": "if"
+	},
+	"elif": {
+		"prefix": "elif",
+		"body": [
+			"elif ${1:condition}:",
+			"    ${2:pass}",
+			"",
+		],
+		"description": "elif"
+	},
+	"if_else": {
+		"prefix": "ifelse",
+		"body": [
+			"if ${1:condition}:",
+			"    ${2:pass}",
+			"else:",
+			"    $3"
+		],
+		"description": "if_else"
+	},
+	"for": {
+		"prefix": "for",
+		"body": [
+			"for ${1:i} in ${2:range()}:",
+			"    ${2:pass}",
+		],
+		"description": "for"
+	},
+	"while": {
+		"prefix": "while",
+		"body": [
+			"while ${1:condition}:",
+			"    ${2:pass}",
+		],
+		"description": "whille"
+	},
+	"f_string": {
+		"prefix": "f",
+		"body": [
+			"f\"$1{${2:var}}$3\"",
+		],
+		"description": "f_string"
+	},
+
+	
+	
+
+}
