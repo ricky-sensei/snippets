@@ -12,12 +12,18 @@
 	// 	],
 	// 	"description": "Log output to console"
 	// }
+
+
+	// pyxel関連
+	// 
 	"pyxel": {
 		"prefix": "pyxel",
 		"body": [
 			"import pyxel",
-			"pyxel.init($1, $2)",
-			"pyxel.load($3)",
+			"pyxel.init(${1:画面の横幅}, ${2:画面の横幅})",
+			"",
+			"# pyxresファイルを使う場合はここのコメントアウトを外す",
+			"# pyxel.load(${3:pyxresファイルの名前})",
 			"",
 			"def update():",
 			"    pass",
@@ -25,8 +31,187 @@
 			"    pass",
 			"pyxel.run(update, draw)",
 		],
-		"description": "Log output to console"
+		"description": "pyxelの初期コード"
 	},
+	"blt:絵を描画(pyxel)": {
+		"prefix": "blt",
+		"body": [
+			"pyxel.blt(${1:画面上のx座標}, ${2:画面上のｙ座標}, ${3:イメージバンクの番号}, ${4:イメージバンク上の左上スタート地点のX}, ${5:イメージバンク上の左上スタート地点のY}, ${6:スタート地点からの横幅}, ${7:スタート地点からの縦幅}, ${8:透明に指せる色})",
+			"# 画像を回転させたい場合：rotate 画像を拡大したい場合：scale の引数を追加できる"
+		],
+		"description": "pyxresファイルから絵を描画"
+	},
+	"bltm:マップを描画(pyxel)": {
+		"prefix": "bltm",
+		"body": [
+			"pyxel.blt(${1:画面上のx座標}, ${2:画面上のｙ座標}, ${3:タイルマップの番号}, ${4:タイルマップ上の左上スタート地点のX}, ${5:タイルマップ上の左上スタート地点のY}, ${6:スタート地点からの横幅}, ${7:スタート地点からの縦幅}, ${8:透明に指せる色})",
+			"# マップを回転させたい場合：rotate マップを拡大したい場合：scale の引数を追加できる"
+		],
+		"description": "pyxresファイルからマップを描画"
+	},
+	
+	// pyxel グラフィックス関連
+	"点＿pyxel": {
+		"prefix": "線",
+		"body": [
+			"pyxel.pset(${1: x座標}, ${2: ｙ座標}, ${3: 色番号})",
+		],
+		"description": "指定の座標に点を打つ"
+	},
+	"pset _pyxel": {
+		"prefix": "pset",
+		"body": [
+			"pyxel.pset(${1: x座標}, ${2: ｙ座標}, ${3: 色番号})",
+		],
+		"description": "指定の座標に点を打つ"
+	},
+	"線＿pyxel": {
+		"prefix": "線",
+		"body": [
+			"pyxel.line(${1: スタート地点ｘ}), ${2: スタート地点ｙ}, ${3: ゴール地点ｘ}), ${4: ゴール地点ｙ}, ${5: 色番号})",
+		],
+		"description": "線を引く"
+	},
+	"line＿pyxel": {
+		"prefix": "line",
+		"body": [
+			"pyxel.line(${1: スタート地点ｘ}), ${2: スタート地点ｙ}, ${3: ゴール地点ｘ}), ${4: ゴール地点ｙ}, ${5: 色番号})",
+		],
+		"description": "線を引く"
+	},
+
+	
+	"四角形＿pyxel": {
+		"prefix": "四角形",
+		"body": [
+			"pyxel.rect(${1: 左上ｘ}, ${2: 左上ｙ}, ${3: 横幅}, ${4: 高さ}, ${5: 色番号} )",
+		],
+		"description": "四角形を描く"
+	},
+	"rect＿pyxel": {
+		"prefix": "rect",
+		"body": [
+			"pyxel.rect(${1: 左上ｘ}, ${2: 左上ｙ}, ${3: 横幅}, ${4: 高さ}, ${5: 色番号} )",
+		],
+		"description": "四角形を描く"
+	},
+	"四角形の枠＿pyxel": {
+		"prefix": "四角形の枠",
+		"body": [
+			"${1: 左上ｘ}, ${2: 左上ｙ}, ${3: 横幅}, ${4: 高さ}, ${5: 色番号}, ",
+		],
+		"description": "四角形の枠を描く"
+	},
+	"rectb＿pyxel": {
+		"prefix": "rectb",
+		"body": [
+			"${1: 左上ｘ}, ${2: 左上ｙ}, ${3: 横幅}, ${4: 高さ}, ${5: 色番号}, ",
+		],
+		"description": "四角形の枠を描く"
+	},
+	"円（正円）＿pyxel": {
+		"prefix": "円（正円）",
+		"body": [
+			"pyxel.circ(${1: 中心のｘ}, ${2: 中心のｙ}, ${3: 半径の長さ}, ${4: 色番号})",
+		],
+		"description": "円（正円）を描く"
+	},
+	"circ＿pyxel": {
+		"prefix": "circ",
+		"body": [
+			"pyxel.circ(${1: 中心のｘ}, ${2: 中心のｙ}, ${3: 半径の長さ}, ${4: 色番号})",
+		],
+		"description": "円（正円）を描く"
+	},
+	"円（正円）の枠": {
+		"prefix": "円（正円）の枠",
+		"body": [
+			"pyxel.circb(${1: 中心のｘ}, ${2: 中心のｙ}, ${3: 半径}, ${4: 色番号})",
+		],
+		"description": ""
+	},
+	"circb＿pyxel": {
+		"prefix": "circb",
+		"body": [
+			"pyxel.circb(${1: 中心のｘ}, ${2: 中心のｙ}, ${3: 半径}, ${4: 色番号})",
+		],
+		"description": ""
+	},
+	"円（楕円だえん）＿pyxel": {
+		"prefix": "円（楕円だえん）",
+		"body": [
+			"pyxel.elli(${1: 中心のｘ}, ${2: 中心のｙ}, ${3: 幅}, ${4: 高さ}, ${5: 色番号})",
+		],
+		"description": "楕円を描く"
+	},
+	"elli＿pyxel": {
+		"prefix": "elli",
+		"body": [
+			"pyxel.elli(${1: 中心のｘ}, ${2: 中心のｙ}, ${3: 幅}, ${4: 高さ}, ${5: 色番号})",
+		],
+		"description": "楕円を描く"
+	},
+	"円（楕円）の枠＿pyxel": {
+		"prefix": "円（楕円）の枠",
+		"body": [
+			"pyxel.ellib(${1:中心のｘ }, ${2: 中心のｙ}, ${3: 幅}, ${4: 高さ}, ${5: 色番号})",
+		],
+		"description": "楕円の枠を描く"
+	},
+	"ellib＿pyxel": {
+		"prefix": "ellib",
+		"body": [
+			"pyxel.ellib(${1:中心のｘ }, ${2: 中心のｙ}, ${3: 幅}, ${4: 高さ}, ${5: 色番号})",
+		],
+		"description": "楕円の枠を描く"
+	},
+	"三角形＿pyxel": {
+		"prefix": "三角形",
+		"body": [
+			"pyxel.tri(${1: 頂点１のｘ}, ${2: 頂点１のｙ}, ${3: 頂点２のｘ}, ${4: 頂点２のｙ}, ${5: 頂点３のｘ}, ${6: 頂点３のｙ}, ${:7 色番号})",
+		],
+		"description": "三角形を描く"
+	},
+	"tri＿pyxel": {
+		"prefix": "tri",
+		"body": [
+			"pyxel.tri(${1: 頂点１のｘ}, ${2: 頂点１のｙ}, ${3: 頂点２のｘ}, ${4: 頂点２のｙ}, ${5: 頂点３のｘ}, ${6: 頂点３のｙ}, ${:7 色番号})",
+		],
+		"description": "三角形を描く"
+	},
+	"三角形の枠＿pyxel": {
+		"prefix": "三角形の枠",
+		"body": [
+			"pyxel.trib(${1: 頂点１のｘ}, ${2: 頂点１のｙ}, ${3: 頂点２のｘ}, ${4: 頂点２のｙ}, ${5: 頂点３のｘ}, ${6: 頂点３のｙ}, ${:7 色番号})",
+		],
+		"description": "三角形のワウを描く"
+	},
+	"trib＿pyxel": {
+		"prefix": "trib",
+		"body": [
+			"pyxel.trib(${1: 頂点１のｘ}, ${2: 頂点１のｙ}, ${3: 頂点２のｘ}, ${4: 頂点２のｙ}, ${5: 頂点３のｘ}, ${6: 頂点３のｙ}, ${:7 色番号})",
+		],
+		"description": "三角形のワウを描く"
+	},
+
+	"塗りつぶし＿pyxel": {
+		"prefix": "塗りつぶし",
+		"body": [
+			"${1: ｘ座標}, ${2: ｙ座標}, ${3: 色番号}",
+		],
+		"description": "指定の場所と同じ色で繋がっているところを塗りつぶし"
+	},
+	"fill＿pyxel": {
+		"prefix": "fill",
+		"body": [
+			"${1: ｘ座標}, ${2: ｙ座標}, ${3: 色番号}",
+		],
+		"description": "指定の場所と同じ色で繋がっているところを塗りつぶし"
+	},
+
+
+
+	//python
 	"ifmain": {
 		"prefix": "ifmain",
 		"body": [
@@ -51,43 +236,91 @@
 		],
 		"description": "try"
 	},
-	"def": {
-		"prefix": "def",
+	"def__function": {
+		"prefix": "def__function",
 		"body": [
 			"def ${1:func_name}($2):",
 			"    ${3:pass}",
 			"",
 			"",
 		],
-		"description": "function"
+		"description": "関数"
+	},
+	"関数": {
+		"prefix": "関数",
+		"body": [
+			"def ${1:func_name}($2):",
+			"    ${3:pass}",
+			"",
+			"",
+		],
+		"description": "関数"
+	},
+	"def__method": {
+		"prefix": "def__method",
+		"body": [
+			"def ${1:func_name}(self, $2):",
+			"    ${3:pass}",
+			"",
+			"",
+		],
+		"description": "class method"
 	},
 	"if": {
 		"prefix": "if",
 		"body": [
-			"if ${1:condition}:",
+			"if ${1:条件}:",
 			"    ${2:pass}",
 			"",
 		],
-		"description": "if"
+		"description": "もし"
+	},
+	"もし": {
+		"prefix": "もし",
+		"body": [
+			"if ${1:条件}:",
+			"    ${2:pass}",
+			"",
+		],
+		"description": "もし"
 	},
 	"elif": {
 		"prefix": "elif",
 		"body": [
-			"elif ${1:condition}:",
+			"elif ${1:条件}:",
 			"    ${2:pass}",
 			"",
 		],
-		"description": "elif"
+		"description": "そうじゃなくてもし"
+	},
+	"そうじゃなくてもし": {
+		"prefix": "そうじゃなくてもし",
+		"body": [
+			"elif ${1:条件}:",
+			"    ${2:pass}",
+			"",
+		],
+		"description": "そうじゃなくてもし"
 	},
 	"if_else": {
 		"prefix": "ifelse",
 		"body": [
-			"if ${1:condition}:",
+			"if ${1:条件}:",
 			"    ${2:pass}",
 			"else:",
 			"    $3"
 		],
-		"description": "if_else"
+		"description": "もしーそうじゃないときは"
+	},
+	"もしーそうじゃないときは": {
+		"prefix": "もしーそうじゃないときは",
+		"body": [
+			"if ${1:条件}:",
+			"    ${2:pass}",
+			"else:",
+			"    $3"
+		],
+		"description": "もしーそうじゃないときは"
 	},
 	"for": {
 		"prefix": "for",
@@ -95,25 +328,67 @@
 			"for ${1:i} in ${2:range()}:",
 			"    ${2:pass}",
 		],
-		"description": "for"
+		"description": "くりかえしー回数"
+	},
+	"くりかえしー回数": {
+		"prefix": "くりかえしー回数",
+		"body": [
+			"for ${1:i} in ${2:range()}:",
+			"    ${2:pass}",
+		],
+		"description": "くりかえしー回数"
 	},
 	"while": {
 		"prefix": "while",
 		"body": [
-			"while ${1:condition}:",
+			"while ${1:条件}:",
 			"    ${2:pass}",
 		],
-		"description": "whille"
+		"description": "くりかえしー条件"
+	},
+	"くりかえしー条件": {
+		"prefix": "くりかえしー条件",
+		"body": [
+			"while ${1:条件}:",
+			"    ${2:pass}",
+		],
+		"description": "くりかえしー条件"
 	},
 	"f_string": {
 		"prefix": "f",
 		"body": [
 			"f\"$1{${2:var}}$3\"",
 		],
-		"description": "f_string"
+		"description": "f記法"
+	},
+	"class with init": {
+		"prefix": "class",
+		"body": [
+			"class ${1:name}${2:(object)}:",
+			"\tdef __init__(self, ${3:var}):",
+			"\t\tself.${3:var} = ${3:var}",
+			"\tdef __str__(self):",
+			"\t\treturn '${1:name}@{:#x}: {}'.format(id(self), self.${3:var})"
+		],
+		"description": "Simple class skeleton with init and str magic methods"
+	},
+	"with open__read": {
+		"prefix": "with open__read",
+		"body": [
+			"with open($1) as f:",
+			"\ttext = f.read()" 
+		],
+		"description": "Open file for reading in a with statement"
+	},
+	"with open__write": {
+		"prefix": "with open__write",
+		"body": [
+			"with open($1, w) as f:",
+			"\tf.write($2)" 
+		],
+		"description": "Open file for writing using a with statement"
 	},
 
-	
 	
 
 }
